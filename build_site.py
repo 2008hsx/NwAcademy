@@ -244,6 +244,49 @@ button,input{font-family:var(--font)}
   font-size:11px;letter-spacing:.06em;padding:6px 12px;border-radius:20px;
   cursor:pointer;white-space:nowrap;transition:all .25s}
 .logout-btn:hover{color:var(--blue);border-color:var(--blue)}
+#viewAccountsBtn{display:none;border-color:rgba(232,166,44,.65);color:#a5680a;
+  background:linear-gradient(100deg,#fff8e8,#fff);font-weight:600;
+  box-shadow:0 2px 10px rgba(232,166,44,.18)}
+body.show-acct #viewAccountsBtn{display:inline-block}
+#viewAccountsBtn:hover{color:#8a5406;border-color:var(--gold);
+  background:linear-gradient(100deg,#f7e2b0,#fff3d4)}
+
+/* ---------- 管理员：在案账户弹窗 ---------- */
+.acct-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;
+  padding:20px;background:rgba(16,28,48,.55);backdrop-filter:blur(4px)}
+.acct-card{width:min(460px,100%);max-height:86vh;overflow:auto;background:#fff;
+  border:1px solid var(--line);border-radius:16px;padding:24px 26px 22px;
+  box-shadow:0 24px 60px rgba(27,43,69,.24)}
+.acct-head{display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+.acct-head h3{margin:0;font-size:18px;letter-spacing:.1em;color:var(--ink)}
+.acct-x{border:0;background:transparent;color:var(--muted);font-size:24px;
+  line-height:1;cursor:pointer;padding:0 4px}
+.acct-x:hover{color:var(--blue)}
+.acct-summary{font-size:13px;letter-spacing:.06em;color:var(--blue);
+  background:rgba(31,111,235,.07);border:1px solid var(--line);
+  border-radius:10px;padding:10px 14px;margin-bottom:10px;font-weight:600}
+.acct-source{font-size:11px;letter-spacing:.05em;color:var(--muted);margin-bottom:14px}
+.acct-table{width:100%}
+.acct-tr{display:grid;grid-template-columns:1fr 1.45fr .95fr;gap:10px;
+  align-items:start;padding:9px 2px;border-bottom:1px dashed var(--line);
+  font-size:13px;line-height:1.7}
+.acct-tr:last-child{border-bottom:0}
+.acct-th{padding-top:2px;padding-bottom:8px;border-bottom:1px solid var(--line);
+  font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:600}
+.acct-th span:nth-child(2),.acct-th span:nth-child(3){text-align:left}
+.acct-name{font-weight:600;color:var(--ink);word-break:break-all}
+.acct-pw{color:#4a5d78;word-break:break-all}
+.acct-pw b{color:var(--gold);font-weight:600}
+.acct-role{color:var(--blue);word-break:break-all}
+.acct-role .r-admin{color:#a5680a;font-weight:600}
+.acct-role .r-guest{color:var(--muted)}
+.acct-legend{font-size:11px;line-height:1.8;color:var(--muted);
+  margin-top:12px;letter-spacing:.03em}
+.acct-ok{display:block;width:100%;margin-top:18px;height:42px;border:0;border-radius:12px;
+  background:linear-gradient(100deg,var(--blue),var(--cyan));color:#fff;
+  font-family:var(--font);font-size:14px;letter-spacing:.12em;font-weight:600;cursor:pointer}
+.acct-ok:hover{filter:brightness(1.06)}
 
 /* ---------- 整屏栏目 ---------- */
 .section{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;
@@ -258,9 +301,6 @@ button,input{font-family:var(--font)}
     linear-gradient(rgba(31,111,235,.04) 1px,transparent 1px),
     linear-gradient(90deg,rgba(31,111,235,.04) 1px,transparent 1px);
   background-size:auto,auto,48px 48px,48px 48px}
-.section::after{content:attr(data-num);position:absolute;right:1vw;bottom:-6vh;
-  font-size:clamp(180px,26vw,420px);font-weight:700;line-height:1;
-  color:rgba(31,111,235,.055);pointer-events:none;z-index:0}
 .s1{--g:1;background:linear-gradient(160deg,#e8f3ff 0%,#f8fbff 48%,#fff8e8 100%)}
 .s2{background:linear-gradient(160deg,#e4f8f3 0%,#f7fdfb 48%,#fff8e8 100%)}
 .s3{background:linear-gradient(160deg,#fff0da 0%,#fffaf2 48%,#eef5ff 100%)}
@@ -301,9 +341,7 @@ h1{font-size:clamp(30px,4.6vw,62px);letter-spacing:.1em;margin:0 0 14px}
   flex-wrap:wrap;text-align:center}
 .sec-head h2{font-size:clamp(26px,3.2vw,44px);letter-spacing:.14em;margin:0}
 .sec-head em{font-size:13px;color:var(--muted);letter-spacing:.1em;font-style:normal}
-.count-line{text-align:center;font-size:11px;letter-spacing:.22em;color:var(--blue);
-  margin:14px 0 12px;font-weight:600}
-.archive-tools{display:flex;align-items:center;justify-content:center;gap:12px;
+.archive-tools{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:12px;
   flex-wrap:wrap;margin-bottom:22px}
 .sync-btn{border:1px solid rgba(31,111,235,.35);background:#fff;color:var(--blue);
   font-family:var(--font);font-size:12px;letter-spacing:.08em;font-weight:600;
@@ -315,6 +353,18 @@ h1{font-size:clamp(30px,4.6vw,62px);letter-spacing:.1em;margin:0 0 14px}
 .admin-only{display:none}
 body.is-admin .admin-only{display:inline-block}
 #uploadJournalBtn{display:block;margin:14px auto 0;vertical-align:middle}
+.admin-tools{flex-wrap:wrap;justify-content:center;gap:10px;
+  margin-top:14px;width:100%}
+#adminTools{display:none}
+body.is-admin #adminTools{display:flex}
+.mini-btn{border:1px solid rgba(31,111,235,.45);background:#fff;color:var(--blue);
+  font-family:var(--font);font-size:12px;font-weight:600;letter-spacing:.04em;
+  padding:9px 16px;border-radius:20px;cursor:pointer;transition:all .25s;white-space:nowrap}
+.mini-btn:hover{background:rgba(31,111,235,.09);transform:translateY(-2px)}
+.mini-btn.gold{border-color:rgba(232,166,44,.65);color:#a5680a;
+  background:linear-gradient(100deg,#fff8e8,#fff)}
+.mini-btn.gold:hover{background:linear-gradient(100deg,#f7e2b0,#fff3d4)}
+.dl-note b{color:var(--blue);font-weight:600}
 .sync-note{font-size:11px;letter-spacing:.06em;color:var(--muted);text-align:center}
 .gallery{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;
   gap:clamp(16px,2.2vw,30px);overflow-y:auto;padding:4px 4px 26px;
@@ -398,13 +448,7 @@ body.is-admin .admin-only{display:inline-block}
 .download-btn:hover{transform:translateY(-3px);filter:brightness(1.06);
   box-shadow:0 16px 32px rgba(31,111,235,.36)}
 .download-btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none;filter:none}
-.view-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  padding:13px 26px;margin-left:12px;border:1px solid rgba(31,111,235,.40);
-  border-radius:32px;background:#fff;color:var(--blue);font-family:var(--font);
-  font-size:14px;font-weight:600;letter-spacing:.1em;cursor:pointer;
-  vertical-align:middle;transition:background .25s,transform .25s,box-shadow .25s}
-.view-btn:hover{background:rgba(31,111,235,.08);transform:translateY(-3px);
-  box-shadow:0 10px 22px rgba(31,111,235,.14)}
+.view-btn{margin-left:12px;vertical-align:middle}
 .dl-icon{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
   background:rgba(255,255,255,.22);font-size:14px;flex-shrink:0}
 .dl-note{font-size:11px;letter-spacing:.1em;color:var(--muted);margin-top:10px;
@@ -433,7 +477,6 @@ body.is-admin .admin-only{display:inline-block}
   .meta{margin-top:16px;padding:8px 0}
   .meta div{padding:4px 18px}
   .sec-head h2{font-size:clamp(22px,2.8vw,34px)}
-  .count-line{margin:8px 0 10px}
   .archive-tools{margin-bottom:12px}
   .gallery{gap:14px;padding-bottom:12px}
   .board-lead{margin-top:10px;line-height:1.7}
@@ -447,9 +490,23 @@ body.is-admin .admin-only{display:inline-block}
   .journal-meta{margin-top:12px}
   .download-wrap{margin-top:16px}
   .download-btn{padding:11px 26px;font-size:14px}
-  .view-btn{padding:11px 22px;font-size:13px}
   .donate-frame{width:min(250px,40vw);margin-top:14px}
   .donate-intro{font-size:12px;line-height:1.7}
+}
+
+/* ---------- 窄横屏：顶栏收紧，保证右侧账户按钮始终留在视口内 ---------- */
+@media (orientation:landscape) and (min-width:821px) and (max-width:1100px){
+  .topbar{gap:8px;padding:0 14px}
+  .brand-en{display:none}
+  .brand-cn{font-size:12px;letter-spacing:.6px}
+  .seal{width:30px;height:30px;font-size:10px}
+  .nav{gap:8px}
+  .nav a{font-size:11px;letter-spacing:.2px}
+  .user-box{gap:6px}
+  .user-chip{font-size:10px;padding:5px 8px;max-width:88px}
+  .logout-btn{font-size:10px;padding:5px 8px}
+  #viewAccountsBtn{font-size:10px;letter-spacing:0;padding:5px 9px;
+    max-width:124px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 
 /* ---------- 竖屏 / 窄屏 ---------- */
@@ -458,16 +515,21 @@ body.is-admin .admin-only{display:inline-block}
   html{scroll-snap-type:y proximity}
   .section{height:auto;min-height:100vh;min-height:100dvh;overflow:visible;
     scroll-snap-stop:normal;padding:96px 20px 44px}
-  .section::after{font-size:38vw;bottom:-3vh}
   .topbar{height:auto;flex-wrap:wrap;gap:6px 10px;padding:10px 14px}
   .seal{width:30px;height:30px;font-size:10px}
   .brand-cn{font-size:12px;letter-spacing:.6px}
   .brand-en{font-size:7px;letter-spacing:.6px}
   .nav{order:3;width:100%;flex:none;justify-content:space-between;gap:4px;overflow-x:auto}
   .nav a{font-size:11px;letter-spacing:.2px;padding:6px 2px}
-  .user-box{order:2;margin-left:auto;gap:6px}
+  .user-box{order:2;margin-left:auto;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   .user-chip{font-size:10px;padding:5px 9px;max-width:110px}
   .logout-btn{font-size:10px;padding:5px 9px}
+  #viewAccountsBtn{font-size:9px;letter-spacing:0;padding:5px 8px;max-width:170px;
+    overflow:hidden;text-overflow:ellipsis}
+  .acct-card{padding:18px 16px 16px}
+  .acct-head h3{font-size:16px}
+  .acct-tr{grid-template-columns:.9fr 1.35fr .85fr;gap:6px;font-size:12px}
+  .acct-th{font-size:10px;letter-spacing:.06em}
   .eyebrow{margin-bottom:12px;font-size:10px;letter-spacing:.3em}
   h1{font-size:clamp(24px,7vw,40px);letter-spacing:.05em;margin-bottom:10px}
   .sub-en{font-size:12px;margin-bottom:16px;line-height:1.6}
@@ -478,7 +540,6 @@ body.is-admin .admin-only{display:inline-block}
   .meta strong{font-size:12px}
   .sec-head h2{font-size:clamp(22px,6vw,32px);letter-spacing:.08em}
   .sec-head em{font-size:11px}
-  .count-line{margin:10px 0 12px;font-size:10px}
   .archive-tools{margin-bottom:14px;gap:8px}
   .sync-note{font-size:10px;line-height:1.6}
   .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
@@ -502,8 +563,8 @@ body.is-admin .admin-only{display:inline-block}
   .journal-meta{margin-top:10px;padding:6px 0}
   .journal-meta div{padding:4px 8px}
   .download-wrap{margin-top:12px}
-  .download-btn{width:100%;padding:13px 12px;font-size:14px;white-space:nowrap}
-  .view-btn{width:100%;margin:8px 0 0;padding:12px 12px;font-size:13px;white-space:nowrap}
+  .download-btn,.view-btn{width:100%;padding:13px 12px;font-size:14px;white-space:nowrap}
+  .view-btn{margin:8px 0 0}
   .donate-intro{font-size:13px;line-height:1.85;text-align:left}
   .donate-frame{width:min(320px,80vw)}
 }
@@ -561,9 +622,22 @@ body.is-admin .admin-only{display:inline-block}
   </nav>
   <div class="user-box">
     <span class="user-chip" id="userChip">院士</span>
+    <button class="logout-btn" id="viewAccountsBtn" type="button" hidden>查看在案账户数及密码</button>
     <button class="logout-btn" id="logoutBtn" type="button">退出登录</button>
   </div>
 </header>
+
+<!-- 管理员：在案账户弹窗 -->
+<div class="acct-modal" id="acctModal" hidden>
+  <div class="acct-card">
+    <div class="acct-head">
+      <h3>在案账户</h3>
+      <button class="acct-x" id="acctClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="acct-body" id="acctBody"></div>
+    <button class="acct-ok" id="acctOk" type="button">知道了</button>
+  </div>
+</div>
 
 <!-- 01 学会简介 -->
 <section class="section s1" id="intro" data-num="01">
@@ -590,7 +664,6 @@ body.is-admin .admin-only{display:inline-block}
     <h2>历届获奖得主</h2>
     <em>Laureates of the Nanwu Prize</em>
   </div>
-  <div class="count-line" id="countLine">现存档案 __PHOTO_COUNT__ 份 · 依文件名序列存档</div>
   <div class="archive-tools">
     <button type="button" class="sync-btn admin-only" id="refreshBtn" hidden>⟳ 刷新线上档案</button>
     <button type="button" class="sync-btn admin-btn admin-only" id="genBtn" hidden>＋ 自动生成图片清单</button>
@@ -635,10 +708,14 @@ __LEADER_ROWS__
     <button class="download-btn" id="dlBtn" type="button"__DOWNLOAD_DISABLED__>
       <span class="dl-icon">↓</span><span>下载最新合订版期刊</span>
     </button>
-    <button type="button" class="view-btn" id="viewBtn">↗ 在线查看最新期刊</button>
+    <button type="button" class="download-btn view-btn" id="viewBtn"><span class="dl-icon">↗</span><span>在线查看最新期刊</span></button>
     <button type="button" class="sync-btn admin-btn admin-only" id="uploadJournalBtn" hidden>↑ 上传最新期刊</button>
     <input type="file" id="journalPicker" accept=".pdf,.zip,.doc,.docx,.txt,.epub,.rar,.7z,*" hidden>
-    <div class="dl-note" id="dlNote">当前归档：__DOWNLOAD_NAME__ · 点击即开始下载</div>
+    <div class="admin-tools admin-only" id="adminTools" hidden>
+      <button type="button" class="mini-btn gold" id="exportBtn" hidden>⤓ 导出内嵌新刊的官网文件</button>
+      <button type="button" class="mini-btn" id="copyBtn" hidden>⤓ 只下载同名副本</button>
+    </div>
+    <div class="dl-note" id="dlNote">正在确认期刊归档来源…</div>
   </div>
 </section>
 
@@ -733,7 +810,7 @@ async function fetchRoster() {
   }
   try {
     console.info('[南武分会] 名录来源：' + (ok ? '线上实时' : '页面内嵌') +
-                 '，共 ' + ACCOUNTS.length + ' 条' + (ok ? '' : '（' + ROSTER_ERROR + '）'));
+                 (ok ? '' : '（' + ROSTER_ERROR + '）'));
   } catch (e) {}
   return ok;
   })();
@@ -741,12 +818,21 @@ async function fetchRoster() {
 }
 fetchRoster();
 
+let currentUser = '';
+
 function applyRole(role) {
   const isAdmin = role === 'admin';
   const isGuest = role === 'guest';
   document.body.classList.toggle('is-admin', isAdmin);
   document.body.classList.toggle('role-guest', isGuest);
   document.querySelectorAll('.admin-only').forEach(el => { el.hidden = !isAdmin; });
+  /* 弹窗入口是只读查看，不放开任何上传/刷新权限：
+     账户名 admin 用任一密码登录都能看到；其余账户一律看不到。 */
+  const showAcct = isAdmin || !!(currentUser &&
+    currentUser.toLowerCase() === ADMIN_NAME.toLowerCase());
+  document.body.classList.toggle('show-acct', showAcct);
+  const acctBtn = document.getElementById('viewAccountsBtn');
+  if (acctBtn) acctBtn.hidden = !showAcct;
   document.querySelectorAll('.section').forEach(s => {
     s.hidden = isGuest && s.id !== 'laureates';
   });
@@ -759,6 +845,7 @@ function applyRole(role) {
 }
 
 function enterSite(user, role) {
+  currentUser = user;
   sessionStorage.setItem('nw_session', JSON.stringify({user, role}));
   gate.hidden = true;
   app.hidden = false;
@@ -767,10 +854,10 @@ function enterSite(user, role) {
                : role === 'guest' ? '访客 · ' : '院士 · ';
   const chip = document.getElementById('userChip');
   chip.textContent = prefix + user;
-  chip.title = '在册名录：' + (ROSTER_FROM === 'online' ? '线上实时' : '页面内嵌') +
-               '（' + ACCOUNTS.length + ' 条）';
+  chip.title = '在册名录：' + (ROSTER_FROM === 'online' ? '线上实时' : '页面内嵌');
   applyRole(role);
   refreshArchive(true);
+  updateJournalNote();
   if (location.protocol.startsWith('http')) loadDonateOnline();
   if (role === 'guest') {
     requestAnimationFrame(() => document.getElementById('laureates')
@@ -790,10 +877,8 @@ document.getElementById('loginForm').addEventListener('submit', async e => {
   errBox.textContent = '';
   if (!ACCOUNTS.some(n => n === u)) {
     errBox.textContent = ROSTER_FROM === 'online'
-      ? '账户名不在在册名录中（当前读取线上名录 ' + ACCOUNTS.length +
-        ' 条）· 请核对名录内容，或重新上传后再试'
-      : '当前未能读取线上在册名录，使用的是页面内嵌名录（' + ACCOUNTS.length +
-        ' 条）。原因：' + ROSTER_ERROR +
+      ? '账户名不在在册名录中 · 请核对名录内容，或重新上传后再试'
+      : '当前未能读取线上在册名录，使用的是页面内嵌名录。原因：' + ROSTER_ERROR +
         '；新增账号需把名录文件随站点一起发布，或重新生成页面。';
     return;
   }
@@ -809,7 +894,62 @@ document.getElementById('loginForm').addEventListener('submit', async e => {
   enterSite(u, role);
 });
 
+/* ================= 管理员：查看在案账户数及密码 ================= */
+const acctModal = document.getElementById('acctModal');
+const acctBody = document.getElementById('acctBody');
+
+function closeAcct() { acctModal.hidden = true; }
+
+/* 每行返回 [密码, 权限]，admin 有两种口令对应两种权限，逐行并列 */
+function accountEntries(u) {
+  if (u === GUEST_NAME) return [[GUEST_PW, '访客', 'r-guest']];
+  if (u === ADMIN_NAME) return [
+    [ADMIN_PW, '管理员', 'r-admin'],
+    [NORMAL_PW, '普通院士', '']
+  ];
+  return [[NORMAL_PW, '普通院士', '']];
+}
+
+document.getElementById('viewAccountsBtn').addEventListener('click', async () => {
+  await fetchRoster();
+  const rows = ACCOUNTS.map(n => {
+    const ent = accountEntries(n);
+    const pws = ent.map(x => '<b>' + esc(x[0]) + '</b>').join('<br>');
+    const roles = ent.map(x =>
+      '<span class="' + x[2] + '">' + esc(x[1]) + '</span>').join('<br>');
+    return '<div class="acct-tr"><span class="acct-name">' + esc(n) +
+           '</span><span class="acct-pw">' + pws +
+           '</span><span class="acct-role">' + roles + '</span></div>';
+  }).join('');
+  const session = (() => {
+    try { return JSON.parse(sessionStorage.getItem('nw_session') || 'null'); }
+    catch (e) { return null; }
+  })();
+  const sessionRole = session ? ({admin:'管理员', guest:'访客'}[session.role] || '普通院士') : '';
+  acctBody.innerHTML =
+    '<div class="acct-summary">在案账户数：' + ACCOUNTS.length + '</div>' +
+    '<div class="acct-source">名录来源：' +
+      (ROSTER_FROM === 'online' ? '线上实时' : '页面内嵌') +
+      ' · 当前登录：' + esc(currentUser || '—') +
+      (sessionRole ? '（' + sessionRole + '）' : '') +
+      ' · 下列口令由院务处统一设定</div>' +
+    '<div class="acct-table">' +
+      '<div class="acct-tr acct-th"><span>账户名</span><span>密码</span><span>权限</span></div>' +
+      rows + '</div>' +
+    '<div class="acct-legend">访客仅可浏览「历届获奖得主」栏目；' +
+      'admin 使用不同密码登录时分别取得管理员或普通院士权限。</div>';
+  acctModal.hidden = false;
+});
+document.getElementById('acctClose').addEventListener('click', closeAcct);
+document.getElementById('acctOk').addEventListener('click', closeAcct);
+acctModal.addEventListener('click', e => { if (e.target === acctModal) closeAcct(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !acctModal.hidden) closeAcct();
+});
+
 document.getElementById('logoutBtn').addEventListener('click', () => {
+  closeAcct();
+  currentUser = '';
   sessionStorage.removeItem('nw_session');
   document.body.classList.add('locked');
   app.hidden = true;
@@ -868,7 +1008,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden
 /* ================= Donate 图片线上实时版 ================= */
 async function loadDonateOnline() {
   try {
-    const r = await fetch('donate.jpg', {cache:'no-store'});
+    const r = await fetch('donate.jpg?t=' + Date.now(), {cache:'no-store'});
     const ct = (r.headers.get('content-type') || '').toLowerCase();
     if (!r.ok || !ct.startsWith('image/')) return;
     const b = await r.blob();
@@ -876,81 +1016,227 @@ async function loadDonateOnline() {
   } catch (e) {}
 }
 
-/* ================= 合订版期刊下载 ================= */
+/* ================= 合订版期刊：来源探测 =================
+   和账号名录同理：静态页面只能读「和 index.html 一起发布的那份」，
+   读不到就回退到生成页面时烤进去的内嵌副本。
+   以前是静默回退，页面还照样写「当前归档」，看不出下的是哪份；
+   现在每次点击都重读一次（带随机时间戳绕 CDN），并明确标出来源。 */
 const DL_SAVE = __DOWNLOAD_SAVE__;
 const DL_HREF = "__DOWNLOAD_HREF__";
 const DL_DATA = "__DOWNLOAD_DATA__";
 const DL_MIME = "__DOWNLOAD_MIME__";
-let adminJournalUrl = null, adminJournalSave = null;
+const DL_LABEL = "__DOWNLOAD_NAME__";
+const DL_META = null;
+/* 导出的自包含版会改成 true：锁死用页面内嵌的期刊，
+   不再尝试任何外部路径，彻底绕开托管把资源改名成随机 ID 的情况。 */
+const JOURNAL_LOCKED = false;
+let adminJournalUrl = null, adminJournalSave = null, adminJournalName = '';
+let adminJournalBytes = null, journalDirectUrl = null;
+const dlNote = document.getElementById('dlNote');
 
-document.getElementById('dlBtn').addEventListener('click', async () => {
-  let blob = null, save = DL_SAVE;
+function embeddedJournalBlob() {
+  if (!DL_DATA) return null;
+  const bin = atob(DL_DATA);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], {type: DL_MIME});
+}
+
+/* 可选：站点里放一个 journal.json（内容 {"url":"WorkBuddy 给的真实直链"}），
+   页面会自动读它。用于托管把文件改名成随机 ID、但确实给了可访问直链的情况。 */
+async function loadJournalConfig() {
+  if (JOURNAL_LOCKED) return;
+  try {
+    const r = await fetch('journal.json?t=' + Date.now(), {cache:'no-store'});
+    if (!r.ok) return;
+    const ct = (r.headers.get('content-type') || '').toLowerCase();
+    const t = await r.text();
+    if (ct.includes('text/html') || /^\s*<!doctype|<html[\s>]/i.test(t)) return;
+    const j = JSON.parse(t);
+    if (j && typeof j.url === 'string' && /^https?:\/\//i.test(j.url))
+      journalDirectUrl = j.url;
+  } catch (e) {}
+}
+
+async function resolveJournal() {
+  // 1) 管理员本次会话上传的新刊
   if (adminJournalUrl) {
     try {
       const r = await fetch(adminJournalUrl);
-      if (r.ok) { blob = await r.blob(); save = adminJournalSave || DL_SAVE; }
+      if (r.ok) return {blob: await r.blob(), source:'admin',
+                        save: adminJournalSave || DL_SAVE, name: adminJournalName};
     } catch (e) {}
   }
-  if (!blob) {
+  const eb = embeddedJournalBlob();
+  const meta = DL_META || {};
+  // 2) 自包含锁定版：只用页面内嵌的那份，不碰任何外部路径
+  if (JOURNAL_LOCKED) {
+    return eb
+      ? {blob:eb, source:'locked', save:DL_SAVE,
+         name:meta.name || DL_LABEL, meta:meta}
+      : {blob:null, source:'none', reason:'页面内未内嵌期刊'};
+  }
+  await loadJournalConfig();
+  let onlineErr = '';
+  // 3) 管理员配置的真实直链（带随机 ID 也没关系，直接用它）
+  if (journalDirectUrl) {
     try {
-      const r = await fetch(DL_HREF, {cache:'no-store'});
-      const ct = (r.headers.get('content-type') || '').toLowerCase();
-      if (r.ok && !ct.includes('text/html')) blob = await r.blob();
-    } catch (e) {}
+      const r = await fetch(journalDirectUrl, {cache:'no-store'});
+      if (r.ok) {
+        const b = await r.blob();
+        const head = await b.slice(0, 256).text().catch(() => '');
+        if (!/^\s*<!doctype|<html[\s>]/i.test(head) && b.size > 0)
+          return {blob:b, source:'direct', url:journalDirectUrl,
+                  save:DL_SAVE, name:DL_LABEL};
+      }
+      onlineErr = '设置的直链取不到文件（跨域或已失效）';
+    } catch (e) {
+      // 跨域直链仍可用于「在线查看」，下载回退到其它来源
+      onlineErr = '直链不允许被页面读取（跨域），但可直接在新标签页打开';
+    }
   }
-  if (!blob && DL_DATA) {
-    const bin = atob(DL_DATA);
-    const arr = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-    blob = new Blob([arr], {type: DL_MIME});
+  // 4) 线上同名相对路径（按目录部署且托管保留文件名时可用）
+  if (DL_HREF) {
+    try {
+      const stamp = Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      const r = await fetch(DL_HREF + '?t=' + stamp, {
+        cache:'no-store',
+        headers:{'Cache-Control':'no-cache', 'Pragma':'no-cache'}
+      });
+      if (r.ok) {
+        const ct = (r.headers.get('content-type') || '').toLowerCase();
+        const b = await r.blob();
+        const head = await b.slice(0, 256).text().catch(() => '');
+        if (!ct.includes('text/html') && !/^\s*<!doctype|<html[\s>]/i.test(head)
+            && b.size > 0) {
+          return {blob:b, source:'online', save:DL_SAVE, name:DL_LABEL,
+                  url:new URL(DL_HREF + '?t=' + stamp, location.href).href,
+                  ct:ct, directPending:!!journalDirectUrl};
+        }
+        onlineErr = '服务器把该路径回退成了网页，不是期刊文件';
+      } else {
+        onlineErr = '线上期刊文件不存在';
+      }
+    } catch (e) {
+      onlineErr = location.protocol === 'file:'
+        ? '浏览器禁止本地页面读取文件'
+        : '无法读取线上期刊文件';
+    }
+  } else {
+    onlineErr = onlineErr || '生成页面时未归档期刊文件';
   }
-  if (!blob) return;
-  const u = URL.createObjectURL(blob);
+  // 5) 生成页面时烤进去的内嵌副本
+  if (eb) return {blob:eb, source:'embedded', save:DL_SAVE,
+                  name:DL_LABEL, reason:onlineErr, meta:meta};
+  return {blob:null, source:'none', reason:onlineErr};
+}
+
+function journalNote(res) {
+  const m = res.meta || {};
+  if (res.source === 'admin')
+    return '当前为本次会话上传的「' + res.name + '」；' +
+           '要让全站访客看到，请点「导出内嵌新刊的官网文件」并用 WorkBuddy 覆盖发布';
+  if (res.source === 'locked')
+    return '当前归档：' + res.name + ' · 已内嵌在官网页面里' +
+           (m.at ? '（打包于 ' + m.at + '）' : '') + ' · 不依赖任何外部文件路径';
+  if (res.source === 'direct')
+    return '当前归档：' + res.name + ' · 用的是你设置的真实直链 · 无需按文件名找文件';
+  if (res.source === 'online')
+    return '当前归档：' + res.name + ' · 已读取线上实时文件 · 若不是你本地最新的期刊，' +
+           '请把新文件覆盖到线上同名文件' +
+           (res.directPending ? '；已设置的直链因跨域不能用于下载，但在线查看会直接打开它' : '');
+  if (res.source === 'embedded')
+    return '当前归档：' + res.name + ' · 用的是页面内嵌副本' +
+           (m.at ? '（打包于 ' + m.at + '）' : '（生成页面时归档）') + ' · 原因：' +
+           res.reason + '；请用管理员的「导出内嵌新刊的官网文件」重新发布';
+  return '期刊尚未归档 · 原因：' + (res.reason || '未知');
+}
+
+/* 进入主站就先亮明来源，不用等点了下载才知道 */
+async function updateJournalNote() {
+  const res = await resolveJournal();
+  dlNote.textContent = journalNote(res);
+  try {
+    console.info('[南武分会] 期刊来源：' +
+      ({admin:'管理员本次上传', locked:'页面内嵌（锁定）', direct:'设置的真实直链',
+        online:'线上实时文件', embedded:'页面内嵌副本', none:'未归档'}[res.source]) +
+      (res.reason ? '（' + res.reason + '）' : ''));
+  } catch (e) {}
+}
+
+document.getElementById('dlBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('dlBtn');
+  btn.disabled = true;
+  const res = await resolveJournal();
+  btn.disabled = false;
+  dlNote.textContent = journalNote(res);
+  if (!res.blob) return;
+  const u = URL.createObjectURL(new Blob([res.blob], {type: DL_MIME}));
   const a = document.createElement('a');
-  a.href = u; a.download = save;
+  a.href = u; a.download = res.save;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(u), 3000);
 });
 
 /* 在线查看最新期刊：在同步手势里先开好新标签页，再异步填入内容，
-   避免浏览器拦截弹窗。线上有实时文件优先取，否则用页面内嵌副本。 */
+   避免浏览器拦截弹窗。能用真实直链就直接用，地址栏显示的是真网址；
+   只有内容来自页面内嵌/本次上传时才用 blob: 临时地址，并明确提示。 */
 document.getElementById('viewBtn').addEventListener('click', async () => {
   const win = window.open('', '_blank');
-  const note = document.getElementById('dlNote');
-  if (!win) { note.textContent = '浏览器拦截了新标签页，请允许弹出窗口后重试'; return; }
-  let url = null;
-  if (adminJournalUrl) {
-    url = adminJournalUrl;
-  } else {
-    try {
-      const r = await fetch(DL_HREF, {cache:'no-store'});
-      const ct = (r.headers.get('content-type') || '').toLowerCase();
-      if (r.ok && !ct.includes('text/html')) {
-        const raw = await r.blob();
-        url = URL.createObjectURL(new Blob([raw], {type: DL_MIME}));
-      }
-    } catch (e) {}
-    if (!url && DL_DATA) {
-      const bin = atob(DL_DATA);
-      const arr = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-      url = URL.createObjectURL(new Blob([arr], {type: DL_MIME}));
-    }
+  if (!win) { dlNote.textContent = '浏览器拦截了新标签页，请允许弹出窗口后重试'; return; }
+  const res = await resolveJournal();
+  if (!res.blob && !journalDirectUrl) {
+    win.close(); dlNote.textContent = journalNote(res); return;
   }
-  if (!url) {
-    win.close();
-    note.textContent = '期刊尚未归档，暂无法在线查看';
+  // 只有管理员明确设置的真实直链才用原地址打开（地址栏显示真网址）；
+  // 线上同名文件经托管转发时类型常是二进制流，直接开容易变成下载，故仍用 blob 稳定渲染。
+  if (res.source === 'direct' && res.url) {
+    win.location.href = res.url;
+    dlNote.textContent = journalNote(res);
     return;
   }
+  // 直链存在但被跨域拦住、仍能直接打开
+  if (!res.blob && journalDirectUrl) {
+    win.location.href = journalDirectUrl;
+    dlNote.textContent = '已在新标签页打开你设置的真实直链；' +
+      '若显示旧内容，请确认 WorkBuddy 上覆盖的是该直链对应的文件';
+    return;
+  }
+  const url = URL.createObjectURL(new Blob([res.blob], {type: DL_MIME}));
   win.location.href = url;
-  if (url !== adminJournalUrl) setTimeout(() => URL.revokeObjectURL(url), 120000);
+  dlNote.textContent = journalNote(res) +
+    '；新标签页地址是浏览器临时地址（blob:… 后接随机字符串），不是文件网址，无需也不能手动改成文件名';
+  setTimeout(() => URL.revokeObjectURL(url), 120000);
 });
 
-/* 管理员：上传最新期刊
-   静态页面无法把文件写进服务器，故选择文件后：
-   1) 本次会话的下载与在线查看立刻指向新文件；
-   2) 同时下载一份同名副本，覆盖线上目录的《R&J Lastest》即可让全站访客生效。 */
+/* ================= 管理员：换期刊 =================
+   纯静态页面没有写服务器的权限，而 WorkBuddy 这类托管又常把
+   文件夹里的资源发成带随机 ID 的地址，页面按文件名根本找不到。
+   所以提供三条路：
+   A【推荐】把新刊内嵌进一份新的 index.html 并下载，用 WorkBuddy 覆盖
+     发布这一个 HTML —— 全站访客立刻拿到新刊，不依赖任何外部文件路径。
+   B 只下载同名副本，适合托管确实保留原文件名路径的情况。
+   C 设置 WorkBuddy 给的真实直链，页面生成 journal.json 供一起上传。 */
 const jp = document.getElementById('journalPicker');
+const exportBtn = document.getElementById('exportBtn');
+const copyBtn = document.getElementById('copyBtn');
+
+function saveBlob(blob, filename) {
+  const u = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = u; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 5000);
+}
+
+function bytesToB64(bytes) {
+  const u8 = new Uint8Array(bytes);
+  let s = '';
+  for (let i = 0; i < u8.length; i += 0x8000)
+    s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
 document.getElementById('uploadJournalBtn').addEventListener('click', () => jp.click());
 jp.addEventListener('change', async () => {
   const f = jp.files[0];
@@ -958,14 +1244,67 @@ jp.addEventListener('change', async () => {
   const buf = await f.arrayBuffer();
   if (adminJournalUrl) URL.revokeObjectURL(adminJournalUrl);
   adminJournalUrl = URL.createObjectURL(new Blob([buf], {type:DL_MIME}));
+  adminJournalBytes = buf;
   const ext = (f.name.match(/\.[^.]+$/) || [''])[0] || '.pdf';
   adminJournalSave = '__DOWNLOAD_STEM__' + ext;
-  const note = document.getElementById('dlNote');
-  note.textContent = '本次会话已切换为「' + f.name + '」（' +
-    (f.size/1024).toFixed(0) + ' KB）；已下载同名副本，覆盖线上目录的合订版即可让全站访客生效';
-  const a = document.createElement('a');
-  a.href = adminJournalUrl; a.download = adminJournalSave;
-  document.body.appendChild(a); a.click(); a.remove();
+  adminJournalName = f.name;
+  exportBtn.hidden = false;
+  copyBtn.hidden = false;
+  dlNote.textContent = '已读取「' + f.name + '」，本次会话立即生效。' +
+    '要让全站访客看到，请点「⤓ 导出内嵌新刊的官网文件」，' +
+    '再用 WorkBuddy 覆盖发布这个 index.html；不必再按文件名找文件。' +
+    (f.size > 20 * 1024 * 1024 ? '（文件较大，内嵌后页面会变大，建议改用直链）' : '');
+  jp.value = '';
+});
+
+/* A：把期刊烤进一份新的自包含 index.html */
+exportBtn.addEventListener('click', async () => {
+  if (!adminJournalBytes) { dlNote.textContent = '请先点「↑ 上传最新期刊」选择文件'; return; }
+  exportBtn.disabled = true;
+  exportBtn.textContent = '正在打包…';
+  let src = null;
+  try {
+    const self = location.href.split('#')[0] +
+      (location.href.includes('?') ? '&' : '?') + '_src=' + Date.now();
+    const r = await fetch(self, {cache:'no-store'});
+    if (r.ok) {
+      const t = await r.text();
+      if (/const DL_DATA = /.test(t)) src = t;
+    }
+  } catch (e) {}
+  exportBtn.disabled = false;
+  exportBtn.textContent = '⤓ 导出内嵌新刊的官网文件';
+  if (!src) {
+    dlNote.textContent = '读不到本站页面源码，导出需在 WorkBuddy 的在线链接上操作' +
+      '（本地双击打开不支持）。可改用「只下载同名副本」，或本地跑一次生成器重新发布。';
+    return;
+  }
+  const meta = {
+    name: adminJournalName,
+    size: adminJournalBytes.byteLength,
+    at: new Date().toISOString().slice(0, 10)
+  };
+  const label = adminJournalSave;
+  let out = src
+    .replace(/(const DL_DATA = )"[^"]*"(;)/, '$1"' + bytesToB64(adminJournalBytes) + '"$2')
+    .replace(/(const DL_SAVE = )"[^\n]*"(;)/, '$1' + JSON.stringify(label) + '$2')
+    .replace(/(const DL_MIME = )"[^\n]*"(;)/, '$1"application/pdf"$2')
+    .replace(/(const DL_LABEL = )"[^\n]*"(;)/, '$1' + JSON.stringify(label) + '$2')
+    .replace(/(const DL_META = )[^\n]*(;)/, '$1' + JSON.stringify(meta) + '$2')
+    .replace('const JOURNAL_LOCKED = false;', 'const JOURNAL_LOCKED = true;');
+  saveBlob(new Blob([out], {type:'text/html;charset=utf-8'}), 'index.html');
+  dlNote.textContent = '已导出 index.html（内嵌「' + adminJournalName + '」）：' +
+    '用 WorkBuddy 覆盖发布这个 HTML，全站访客即看到新刊，' +
+    '不再依赖任何外部文件路径或随机 ID 地址。';
+});
+
+/* B：只下载同名副本 */
+copyBtn.addEventListener('click', () => {
+  if (!adminJournalBytes) return;
+  saveBlob(new Blob([adminJournalBytes], {type:DL_MIME}), adminJournalSave);
+  dlNote.textContent = '已下载「' + adminJournalSave + '」；' +
+    '仅当托管保留原文件名路径时，覆盖线上同名文件才会生效。' +
+    '若覆盖后仍是旧内容，请改用「导出内嵌新刊的官网文件」。';
 });
 
 /* ================= 线上档案自动同步 ================= */
@@ -1128,14 +1467,8 @@ async function refreshArchive(quiet) {
   const note = document.getElementById('archiveNote');
   if (!quiet) note.textContent = '正在检查线上档案…';
   const owner = await discover('owner');
-  if (owner) {
-    renderGallery(owner.names, true);
-    document.getElementById('countLine').textContent = `线上档案 ${owner.names.length} 份 · 已自动同步`;
-    note.textContent = '点击照片可看大图 · 档案自动同步';
-  } else {
-    document.getElementById('countLine').textContent = `现存档案 ${OWNER_SNAP.length} 份 · 依文件名序列存档`;
-    note.textContent = '点击照片可看大图 · 档案自动同步';
-  }
+  if (owner) renderGallery(owner.names, true);
+  note.textContent = '点击照片可看大图 · 档案自动同步';
   const leader = await discover('leader');
   if (leader) renderLeaders(leader.names, true);
 }
@@ -1161,7 +1494,6 @@ mp.addEventListener('change', () => {
         <div class="award">第 ${i + 1} 届 · 诺贝尔奖</div>
       </article>`;
   }).join('');
-  document.getElementById('countLine').textContent = `本地预览 ${pairs.length} 份 · 清单已生成`;
   const blob = new Blob([JSON.stringify(pairs.map(p => p.name), null, 2) + '\n'],
                         {type:'application/json'});
   const u = URL.createObjectURL(blob);
@@ -1257,14 +1589,13 @@ def main():
     account_json = json.dumps(accounts, ensure_ascii=False)
 
     html = (TEMPLATE
-            .replace("__PHOTO_COUNT__", str(len(photos)))
             .replace("__PHOTO_CARDS__", cards)
             .replace("__LEADER_ROWS__", "\n".join(leader_rows))
             .replace("__DOWNLOAD_HREF__", href)
             .replace("__DOWNLOAD_SAVE__", json.dumps(save, ensure_ascii=False))
             .replace("__DOWNLOAD_DATA__", data)
             .replace("__DOWNLOAD_MIME__", mime)
-            .replace("__DOWNLOAD_NAME__", escape(label))
+            .replace("__DOWNLOAD_NAME__", json.dumps(label, ensure_ascii=False)[1:-1])
             .replace("__DOWNLOAD_DISABLED__", disabled)
             .replace("__DOWNLOAD_STEM__", DOWNLOAD_STEM)
             .replace("__NORMAL_PW__", NORMAL_PASSWORD)
