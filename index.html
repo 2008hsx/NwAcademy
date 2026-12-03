@@ -87,12 +87,10 @@ button,input{font-family:var(--font)}
   font-size:11px;letter-spacing:.06em;padding:6px 12px;border-radius:20px;
   cursor:pointer;white-space:nowrap;transition:all .25s}
 .logout-btn:hover{color:var(--blue);border-color:var(--blue)}
-#viewAccountsBtn{display:none;border-color:rgba(232,166,44,.65);color:#a5680a;
-  background:linear-gradient(100deg,#fff8e8,#fff);font-weight:600;
-  box-shadow:0 2px 10px rgba(232,166,44,.18)}
+/* 与顶栏身份徽标同款：朴素淡蓝胶囊，无渐变/阴影/加粗 */
+#viewAccountsBtn{display:none;cursor:pointer;transition:border-color .25s,color .25s}
 body.show-acct #viewAccountsBtn{display:inline-block}
-#viewAccountsBtn:hover{color:#8a5406;border-color:var(--gold);
-  background:linear-gradient(100deg,#f7e2b0,#fff3d4)}
+#viewAccountsBtn:hover{border-color:var(--blue);color:var(--blue)}
 
 /* ---------- 管理员：在案账户弹窗 ---------- */
 .acct-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;
@@ -126,6 +124,8 @@ body.show-acct #viewAccountsBtn{display:inline-block}
 .acct-role .r-guest{color:var(--muted)}
 .acct-legend{font-size:11px;line-height:1.8;color:var(--muted);
   margin-top:12px;letter-spacing:.03em}
+.acct-build{font-size:10px;line-height:1.7;color:#9aa9bd;
+  margin-top:8px;letter-spacing:.03em;word-break:break-all}
 .acct-ok{display:block;width:100%;margin-top:18px;height:42px;border:0;border-radius:12px;
   background:linear-gradient(100deg,var(--blue),var(--cyan));color:#fff;
   font-family:var(--font);font-size:14px;letter-spacing:.12em;font-weight:600;cursor:pointer}
@@ -348,7 +348,7 @@ body.is-admin #adminTools{display:flex}
   .user-box{gap:6px}
   .user-chip{font-size:10px;padding:5px 8px;max-width:88px}
   .logout-btn{font-size:10px;padding:5px 8px}
-  #viewAccountsBtn{font-size:10px;letter-spacing:0;padding:5px 9px;
+  #viewAccountsBtn{font-size:10px;padding:5px 9px;
     max-width:124px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 
@@ -367,7 +367,7 @@ body.is-admin #adminTools{display:flex}
   .user-box{order:2;margin-left:auto;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   .user-chip{font-size:10px;padding:5px 9px;max-width:110px}
   .logout-btn{font-size:10px;padding:5px 9px}
-  #viewAccountsBtn{font-size:9px;letter-spacing:0;padding:5px 8px;max-width:170px;
+  #viewAccountsBtn{font-size:10px;padding:5px 9px;max-width:150px;
     overflow:hidden;text-overflow:ellipsis}
   .acct-card{padding:18px 16px 16px}
   .acct-head h3{font-size:16px}
@@ -465,7 +465,7 @@ body.is-admin #adminTools{display:flex}
   </nav>
   <div class="user-box">
     <span class="user-chip" id="userChip">院士</span>
-    <button class="logout-btn" id="viewAccountsBtn" type="button" hidden>查看在案账户数及密码</button>
+    <button class="user-chip" id="viewAccountsBtn" type="button" hidden>查看在案账户数及密码</button>
     <button class="logout-btn" id="logoutBtn" type="button">退出登录</button>
   </div>
 </header>
@@ -779,6 +779,9 @@ document.getElementById('loginForm').addEventListener('submit', async e => {
   enterSite(u, role);
 });
 
+/* 页面构建标记：每次生成器重建都会变，用于分辨「打开的是不是缓存里的旧页面」 */
+const BUILD_TAG = "27625BE1";
+
 /* ================= 管理员：查看在案账户数及密码 ================= */
 const acctModal = document.getElementById('acctModal');
 const acctBody = document.getElementById('acctBody');
@@ -822,7 +825,9 @@ document.getElementById('viewAccountsBtn').addEventListener('click', async () =>
       '<div class="acct-tr acct-th"><span>账户名</span><span>密码</span><span>权限</span></div>' +
       rows + '</div>' +
     '<div class="acct-legend">访客仅可浏览「历届获奖得主」栏目；' +
-      'admin 使用不同密码登录时分别取得管理员或普通院士权限。</div>';
+      'admin 使用不同密码登录时分别取得管理员或普通院士权限。</div>' +
+    '<div class="acct-build">页面构建标记：NW-' + esc(BUILD_TAG) +
+      ' · 换到新文件夹后若此串不变，说明打开的仍是缓存里的旧页面</div>';
   acctModal.hidden = false;
 });
 document.getElementById('acctClose').addEventListener('click', closeAcct);
@@ -1176,6 +1181,8 @@ exportBtn.addEventListener('click', async () => {
     .replace(/(const DL_MIME = )"[^\n]*"(;)/, '$1"application/pdf"$2')
     .replace(/(const DL_LABEL = )"[^\n]*"(;)/, '$1' + JSON.stringify(label) + '$2')
     .replace(/(const DL_META = )[^\n]*(;)/, '$1' + JSON.stringify(meta) + '$2')
+    .replace(/(const BUILD_TAG = )"[^"]*"(;)/,
+             '$1"E' + Date.now().toString(36).slice(-7).toUpperCase() + '"$2')
     .replace('const JOURNAL_LOCKED = false;', 'const JOURNAL_LOCKED = true;');
   saveBlob(new Blob([out], {type:'text/html;charset=utf-8'}), 'index.html');
   dlNote.textContent = '已导出 index.html（内嵌「' + adminJournalName + '」）：' +
