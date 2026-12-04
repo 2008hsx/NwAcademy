@@ -87,46 +87,69 @@ button,input{font-family:var(--font)}
   font-size:11px;letter-spacing:.06em;padding:6px 12px;border-radius:20px;
   cursor:pointer;white-space:nowrap;transition:all .25s}
 .logout-btn:hover{color:var(--blue);border-color:var(--blue)}
-/* 与顶栏身份徽标同款：朴素淡蓝胶囊，无渐变/阴影/加粗 */
-#viewAccountsBtn{display:none;cursor:pointer;transition:border-color .25s,color .25s}
+/* 与顶栏「管理员 · admin」徽标完全同款：淡黄底 / 金棕字 / 细金边 */
+#viewAccountsBtn{display:none;cursor:pointer;transition:border-color .25s}
 body.show-acct #viewAccountsBtn{display:inline-block}
-#viewAccountsBtn:hover{border-color:var(--blue);color:var(--blue)}
+#viewAccountsBtn:hover{border-color:rgba(232,166,44,.7)}
 
 /* ---------- 管理员：在案账户弹窗 ---------- */
 .acct-modal{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;
   padding:20px;background:rgba(16,28,48,.55);backdrop-filter:blur(4px)}
-.acct-card{width:min(460px,100%);max-height:86vh;overflow:auto;background:#fff;
-  border:1px solid var(--line);border-radius:16px;padding:24px 26px 22px;
-  box-shadow:0 24px 60px rgba(27,43,69,.24)}
-.acct-head{display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
-.acct-head h3{margin:0;font-size:18px;letter-spacing:.1em;color:var(--ink)}
-.acct-x{border:0;background:transparent;color:var(--muted);font-size:24px;
+.acct-card{width:min(480px,100%);max-height:86vh;display:flex;flex-direction:column;
+  overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:0;box-shadow:0 24px 60px rgba(27,43,69,.24)}
+/* 标题区留足上方呼吸，不再贴着卡片顶边 */
+.acct-head{flex:none;display:flex;align-items:center;justify-content:space-between;
+  gap:14px;padding:28px 28px 18px;border-bottom:1px solid var(--line);margin:0}
+.acct-head h3{margin:0;font-size:19px;line-height:1.45;letter-spacing:.1em;color:var(--ink)}
+.acct-x{flex:none;border:0;background:transparent;color:var(--muted);font-size:24px;
   line-height:1;cursor:pointer;padding:0 4px}
 .acct-x:hover{color:var(--blue)}
+/* 只有中间内容区滚动：标题与「知道了」固定，滚动条被圆角框收住 */
+.acct-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+  padding:20px 28px 4px;scrollbar-gutter:stable;
+  scrollbar-width:thin;scrollbar-color:rgba(31,111,235,.30) transparent}
+.acct-body::-webkit-scrollbar{width:9px}
+.acct-body::-webkit-scrollbar-track{background:transparent}
+.acct-body::-webkit-scrollbar-thumb{background:rgba(31,111,235,.28);
+  border-radius:9px;border:2px solid #fff}
 .acct-summary{font-size:13px;letter-spacing:.06em;color:var(--blue);
   background:rgba(31,111,235,.07);border:1px solid var(--line);
   border-radius:10px;padding:10px 14px;margin-bottom:10px;font-weight:600}
-.acct-source{font-size:11px;letter-spacing:.05em;color:var(--muted);margin-bottom:14px}
+.acct-source{font-size:11px;letter-spacing:.05em;color:var(--muted);margin-bottom:14px;
+  line-height:1.7}
 .acct-table{width:100%}
-.acct-tr{display:grid;grid-template-columns:1fr 1.45fr .95fr;gap:10px;
-  align-items:start;padding:9px 2px;border-bottom:1px dashed var(--line);
+.acct-tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,.95fr);
+  gap:10px;align-items:start;padding:9px 2px;border-bottom:1px dashed var(--line);
   font-size:13px;line-height:1.7}
 .acct-tr:last-child{border-bottom:0}
+.acct-tr > span{min-width:0;overflow-wrap:anywhere}
 .acct-th{padding-top:2px;padding-bottom:8px;border-bottom:1px solid var(--line);
   font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:600}
 .acct-th span:nth-child(2),.acct-th span:nth-child(3){text-align:left}
+.acct-th > span{display:flex;align-items:center;min-width:0}
 .acct-name{font-weight:600;color:var(--ink);word-break:break-all}
 .acct-pw{color:#4a5d78;word-break:break-all}
-.acct-pw b{color:var(--gold);font-weight:600}
 .acct-role{color:var(--blue);word-break:break-all}
 .acct-role .r-admin{color:#a5680a;font-weight:600}
 .acct-role .r-guest{color:var(--muted)}
+/* 密码默认打点，点小眼睛才显示明文 */
+.pw-line{display:flex;align-items:center;gap:6px;min-width:0;margin:1px 0}
+.pw-val{flex:1 1 auto;min-width:0;color:var(--gold);font-weight:600;
+  word-break:break-all;letter-spacing:.04em}
+.pw-eye,.pw-eye-all{flex:none;display:grid;place-items:center;border:0;border-radius:6px;
+  background:transparent;color:var(--muted);cursor:pointer;padding:0;transition:all .2s}
+.pw-eye{width:22px;height:22px}
+.pw-eye-all{width:20px;height:20px;margin-left:5px;color:var(--blue)}
+.pw-eye:hover,.pw-eye-all:hover{color:var(--blue);background:rgba(31,111,235,.10)}
+.pw-eye svg,.pw-eye-all svg{width:15px;height:15px;fill:none;stroke:currentColor;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .acct-legend{font-size:11px;line-height:1.8;color:var(--muted);
   margin-top:12px;letter-spacing:.03em}
 .acct-build{font-size:10px;line-height:1.7;color:#9aa9bd;
   margin-top:8px;letter-spacing:.03em;word-break:break-all}
-.acct-ok{display:block;width:100%;margin-top:18px;height:42px;border:0;border-radius:12px;
+.acct-ok{flex:none;display:block;width:auto;margin:18px 28px 26px;height:42px;
+  border:0;border-radius:12px;
   background:linear-gradient(100deg,var(--blue),var(--cyan));color:#fff;
   font-family:var(--font);font-size:14px;letter-spacing:.12em;font-weight:600;cursor:pointer}
 .acct-ok:hover{filter:brightness(1.06)}
@@ -369,10 +392,16 @@ body.is-admin #adminTools{display:flex}
   .logout-btn{font-size:10px;padding:5px 9px}
   #viewAccountsBtn{font-size:10px;padding:5px 9px;max-width:150px;
     overflow:hidden;text-overflow:ellipsis}
-  .acct-card{padding:18px 16px 16px}
+  .acct-card{padding:0}
+  .acct-head{padding:22px 16px 14px}
   .acct-head h3{font-size:16px}
-  .acct-tr{grid-template-columns:.9fr 1.35fr .85fr;gap:6px;font-size:12px}
+  .acct-body{padding:16px 16px 4px}
+  .acct-ok{margin:14px 16px 20px}
+  .acct-tr{grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr) minmax(0,.85fr);
+    gap:6px;font-size:12px}
   .acct-th{font-size:10px;letter-spacing:.06em}
+  .pw-eye{width:20px;height:20px}
+  .pw-eye-all{width:18px;height:18px;margin-left:3px}
   .eyebrow{margin-bottom:12px;font-size:10px;letter-spacing:.3em}
   h1{font-size:clamp(24px,7vw,40px);letter-spacing:.05em;margin-bottom:10px}
   .sub-en{font-size:12px;margin-bottom:16px;line-height:1.6}
@@ -465,7 +494,7 @@ body.is-admin #adminTools{display:flex}
   </nav>
   <div class="user-box">
     <span class="user-chip" id="userChip">院士</span>
-    <button class="user-chip" id="viewAccountsBtn" type="button" hidden>查看在案账户数及密码</button>
+    <button class="user-chip admin" id="viewAccountsBtn" type="button" hidden>查看在案账户数及密码</button>
     <button class="logout-btn" id="logoutBtn" type="button">退出登录</button>
   </div>
 </header>
@@ -780,7 +809,7 @@ document.getElementById('loginForm').addEventListener('submit', async e => {
 });
 
 /* 页面构建标记：每次生成器重建都会变，用于分辨「打开的是不是缓存里的旧页面」 */
-const BUILD_TAG = "27625BE1";
+const BUILD_TAG = "A3FC2BB1";
 
 /* ================= 管理员：查看在案账户数及密码 ================= */
 const acctModal = document.getElementById('acctModal');
@@ -798,11 +827,72 @@ function accountEntries(u) {
   return [[NORMAL_PW, '普通院士', '']];
 }
 
+/* ---------- 密码打点 / 小眼睛 ---------- */
+const EYE_CLOSED = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+  '<path d="M3 3l18 18"/><path d="M10.6 10.6a2.8 2.8 0 0 0 3.9 3.9"/>' +
+  '<path d="M6.3 6.8C4 8.4 2 12 2 12s3.6 6 10 6c1.7 0 3.2-.4 4.5-1.1"/>' +
+  '<path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6.4 0 10 6 10 6s-.9 1.5-2.5 2.9"/></svg>';
+const EYE_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+  '<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/>' +
+  '<circle cx="12" cy="12" r="2.8"/></svg>';
+
+function pwLine(v) {
+  const plain = esc(String(v));
+  const mask = '•'.repeat([...String(v)].length);
+  return '<div class="pw-line">' +
+    '<b class="pw-val" data-plain="' + plain + '" data-mask="' + mask +
+    '" data-shown="0">' + mask + '</b>' +
+    '<button type="button" class="pw-eye" aria-label="显示密码" title="点击查看">' +
+    EYE_CLOSED + '</button></div>';
+}
+
+function paintEye(show, btn) {
+  if (!btn) return;
+  btn.innerHTML = show ? EYE_OPEN : EYE_CLOSED;
+  btn.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
+  btn.title = show ? '点击隐藏' : '点击查看';
+}
+
+function setPw(el, show) {
+  const btn = el.parentElement.querySelector('.pw-eye');
+  el.dataset.shown = show ? '1' : '0';
+  el.textContent = show ? el.dataset.plain : el.dataset.mask;
+  paintEye(show, btn);
+}
+
+function syncAllEye() {
+  const btn = acctBody.querySelector('#pwEyeAll');
+  if (!btn) return;
+  const vals = [...acctBody.querySelectorAll('.pw-val')];
+  const all = vals.length > 0 && vals.every(v => v.dataset.shown === '1');
+  btn.dataset.all = all ? '1' : '0';
+  btn.innerHTML = all ? EYE_OPEN : EYE_CLOSED;
+  btn.setAttribute('aria-label', all ? '隐藏全部密码' : '显示全部密码');
+  btn.title = all ? '点击全部隐藏' : '点击全部显示';
+}
+
+/* 事件委托：内容每次重建也不会丢监听 */
+acctBody.addEventListener('click', e => {
+  const t = e.target;
+  const allBtn = t.closest && t.closest('#pwEyeAll');
+  if (allBtn) {
+    const show = allBtn.dataset.all !== '1';
+    acctBody.querySelectorAll('.pw-val').forEach(el => setPw(el, show));
+    syncAllEye();
+    return;
+  }
+  const eye = t.closest && t.closest('.pw-eye');
+  if (eye) {
+    const el = eye.parentElement.querySelector('.pw-val');
+    if (el) { setPw(el, el.dataset.shown !== '1'); syncAllEye(); }
+  }
+});
+
 document.getElementById('viewAccountsBtn').addEventListener('click', async () => {
   await fetchRoster();
   const rows = ACCOUNTS.map(n => {
     const ent = accountEntries(n);
-    const pws = ent.map(x => '<b>' + esc(x[0]) + '</b>').join('<br>');
+    const pws = ent.map(x => pwLine(x[0])).join('');
     const roles = ent.map(x =>
       '<span class="' + x[2] + '">' + esc(x[1]) + '</span>').join('<br>');
     return '<div class="acct-tr"><span class="acct-name">' + esc(n) +
@@ -820,14 +910,19 @@ document.getElementById('viewAccountsBtn').addEventListener('click', async () =>
       (ROSTER_FROM === 'online' ? '线上实时' : '页面内嵌') +
       ' · 当前登录：' + esc(currentUser || '—') +
       (sessionRole ? '（' + sessionRole + '）' : '') +
-      ' · 下列口令由院务处统一设定</div>' +
+      ' · 密码默认打点，点小眼睛查看</div>' +
     '<div class="acct-table">' +
-      '<div class="acct-tr acct-th"><span>账户名</span><span>密码</span><span>权限</span></div>' +
+      '<div class="acct-tr acct-th"><span>账户名</span>' +
+      '<span>密码<button type="button" class="pw-eye-all" id="pwEyeAll" ' +
+      'aria-label="显示全部密码" title="点击全部显示">' + EYE_CLOSED + '</button></span>' +
+      '<span>权限</span></div>' +
       rows + '</div>' +
     '<div class="acct-legend">访客仅可浏览「历届获奖得主」栏目；' +
       'admin 使用不同密码登录时分别取得管理员或普通院士权限。</div>' +
     '<div class="acct-build">页面构建标记：NW-' + esc(BUILD_TAG) +
       ' · 换到新文件夹后若此串不变，说明打开的仍是缓存里的旧页面</div>';
+  acctBody.scrollTop = 0;
+  syncAllEye();                       // 每次打开都复位到「全部隐藏」
   acctModal.hidden = false;
 });
 document.getElementById('acctClose').addEventListener('click', closeAcct);
